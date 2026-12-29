@@ -1,88 +1,67 @@
+# Airbnb Prices in Seattle
 
-# Real Estate Market Analysis Dashboard
+A Tableau dashboard that shows how the price of a short stay changes with the number of bedrooms, the zipcode and the week of the year. It covers Seattle zipcodes and calendar dates in 2016.
 
-## Overview
-The Real Estate Market Analysis Dashboard provides a comprehensive view of real estate data, focusing on metrics such as average price per bedroom, price per zipcode, and revenue trends. This Tableau dashboard is designed to help stakeholders gain insights into the real estate market's dynamics.
+![The dashboard: price by bedrooms, price by zipcode, a map and weekly prices](Dashboard%201.png)
 
-## Table of Contents
-- [Project Description](#project-description)
-- [File Contents](#file-contents)
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Data Source](#data-source)
-- [Visualizations](#visualizations)
-- [Insights](#insights)
-- [Authors](#authors)
-- [License](#license)
-- [Acknowledgements](#acknowledgements)
+## What it shows
 
-## Project Description
-This project utilizes Tableau to analyze and visualize real estate market data. It includes several key metrics and visualizations that allow users to explore trends and patterns in property prices and revenue across different areas and time periods.
+**Price rises with every bedroom, but the top figure rests on five listings.**
 
-## File Contents
-- **RealEstateMarketAnalysis.twbx**: The Tableau workbook containing all dashboards and visualizations.
-- **DataSource.xlsx**: The raw data used in the Tableau workbook (assumed for context).
-- **README.md**: This document.
+| Bedrooms | Average price per night | Listings |
+| ---: | ---: | ---: |
+| 1 | 96.2 | 1,811 |
+| 2 | 175.4 | 483 |
+| 3 | 249.7 | 206 |
+| 4 | 315.4 | 55 |
+| 5 | 450.0 | 20 |
+| 6 | 584.8 | 5 |
 
-## Prerequisites
-- **Tableau Desktop**: Ensure Tableau Desktop is installed. Download it from [Tableau's official website](https://www.tableau.com/).
+The six-bedroom prices are 461, 490, 550, 673 and 750. Without the dearest one the average falls to 543.5.
 
-## Installation
-1. **Download Tableau Desktop**: If not already installed, download and install Tableau Desktop from [Tableau's official website](https://www.tableau.com/).
-2. **Clone or Download the Project**: Clone this repository or download the ZIP file and extract it.
-3. **Open the Tableau Workbook**: Double-click `RealEstateMarketAnalysis.twbx` to open it in Tableau Desktop.
+**Location matters too.** Among the zipcodes labelled on the map, the average runs from 64.7 in 98125 to 171.1 in 98119. The tallest bar in the zipcode chart is a little over 200.
 
-## Usage
-1. **Open the Tableau Workbook**: Launch Tableau Desktop and open `RealEstateMarketAnalysis.twbx`.
-2. **Explore the Dashboards**: Navigate through the various dashboards and sheets to explore the visualizations.
-3. **Interact with the Visualizations**: Use filters, parameters, and tooltips to interact with the data and uncover deeper insights.
+**The weekly line climbs early, then levels off.** It starts near 1 million in the first full week of January, reaches about 2 million by June and stays close to that for the rest of the year. It is titled "Revenue for Year", but it is not money earned. See the limits below.
 
-## Data Source
-The dataset includes real estate listings data segmented by bedrooms, zipcodes, and revenue over a specific time period. Key columns include:
-- **Bedrooms**: Number of bedrooms in the listings.
-- **Avg. Price**: Average price of listings.
-- **Zipcode**: Zipcode of the listings.
-- **Revenue**: Revenue generated over the year.
+## Open it
 
-## Visualizations
-1. **Avg Price Per Bedroom**:
-   - **Type**: Bar Chart
-   - **Insight**: Shows the average price per bedroom, highlighting how the number of bedrooms impacts pricing.
+1. Download `Real Estate Market Analysis Dashboard.twbx`.
+2. Open it in [Tableau](https://www.tableau.com/) 2024.2 or later. The workbook was last saved with 2024.2.
 
-2. **Price Per Zipcode**:
-   - **Type**: Filled Map
-   - **Insight**: Visualizes the average price per zipcode, allowing for geographical analysis of real estate prices.
+The data is packed inside the workbook, so the charts do not need another file. The original Excel file is not in this repo, so "Refresh Extract" will not work.
 
-3. **Price by Zipcode**:
-   - **Type**: Bar Chart
-   - **Insight**: Provides a detailed comparison of average prices across different zipcodes.
+No Tableau? The picture above shows the full dashboard, and the PowerPoint file has the same view with the other half of the listing counts.
 
-4. **Revenue for Year**:
-   - **Type**: Line Chart
-   - **Insight**: Displays revenue trends over the year, identifying periods of higher and lower sales.
+## Check the numbers
 
-## Insights
-- **Price Trends**: Properties with more bedrooms generally have higher average prices.
-- **Geographical Variations**: Significant price variations across different zipcodes suggest that location is a major factor in real estate pricing.
-- **Revenue Patterns**: Fluctuations in revenue trends could be tied to market conditions, seasonal trends, or other factors.
+This needs Python 3 and nothing else. It recomputes the six-bedroom row from the exported CSV:
 
-## Authors
-- **Ndifreke Ekanem**
-  - **Email**: ndiiekanem41@gmail.com
+```
+python scripts/check_numbers.py
+python -m unittest discover -s tests
+```
 
-## License
-This project is licensed under the [Your License] License - see the `LICENSE.md` file for details.
+The other rows are read from the dashboard pictures. Their raw data is only in the workbook, in Tableau's own format, and this script does not read it.
 
-## Acknowledgements
-- **Data Source**: Special thanks to the data providers for supplying the real estate listings data.
-- **Map Providers**: Thanks to Mapbox and OpenStreetMap (OSM) for the geographical mapping data.
+## Files
 
-## Sample Data
+| File | What it is |
+| --- | --- |
+| `Real Estate Market Analysis Dashboard.twbx` | The workbook, with its data |
+| `Dashboard 1.png` | Picture of the dashboard |
+| `AirBnB Full Project.pptx` | The dashboard exported to PowerPoint, as a picture |
+| `Sheet 4_Full Data_data.csv` | Rows behind the six-bedroom bar: five listings, each repeated for 365 days |
+| `scripts/`, `tests/` | The number check |
 
-Here is a snapshot of the data used in this project:
+## Where the data comes from
 
+The workbook was built on an Excel file called "Tableau Full Project", with a `Listings` sheet and a `Calendar` sheet, joined on the listing id. The columns and zipcodes look like the public Seattle Airbnb open data, but the workbook does not name its source. Map tiles are from Mapbox and OpenStreetMap.
 
+## Limits
 
-## Dashboard Screenshot
-![Dashboard Screenshot](https://github.com/Ndifreke000/airbnb_tableau/blob/main/Dashboard%201.png)
+- "Revenue for Year" adds up the asking prices in the calendar. No filter or calculation separates booked nights from open ones, so it cannot show income or demand.
+- Prices are what hosts ask, not what guests paid.
+- Listings with no bedroom count or with 0 bedrooms, such as studios, are left out of the bedroom chart.
+- The zipcode chart does not show how many listings are behind each average, and it does not adjust for size. A dear zipcode may just have bigger homes.
+- An average can be pulled up by a few expensive listings.
+- This is one city in 2016. It says nothing about prices today.
