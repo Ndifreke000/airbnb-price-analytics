@@ -1,4 +1,4 @@
-# Price of a Night: Airbnb prices in Seattle
+# Airbnb Price Analytics: Seattle
 
 A Tableau dashboard that shows how the price of a short stay changes with the number of bedrooms, the zipcode and the week of the year. It covers Seattle zipcodes and calendar dates in 2016.
 
